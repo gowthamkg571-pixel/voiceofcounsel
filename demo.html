@@ -1061,6 +1061,13 @@
                     <div style="max-width: 500px; margin: 0 auto; text-align: left;">
                         <form data-validate
                             style="background: linear-gradient(135deg, #f8f6f0 0%, #f0ede5 100%); border: 2px solid #e8e0cc; border-radius: var(--radius-xl); padding: var(--space-8);">
+                            <!-- Honeypot field - hidden from humans, bots will fill it -->
+                            <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+                            <!-- Timestamp for time-based bot detection -->
+                            <input type="hidden" name="formLoadTime" value="">
+
                             <div class="form-group">
                                 <label class="form-label" for="fullNameDemo" style="color: #1a1a1a;">Full Name *</label>
                                 <input type="text" id="fullNameDemo" name="fullName" class="form-input"

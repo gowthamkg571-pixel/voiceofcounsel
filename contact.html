@@ -152,6 +152,13 @@
                     <h3 style="margin-bottom: var(--space-6);">Send Us a Message</h3>
 
                     <form data-validate>
+                        <!-- Honeypot field - hidden from humans, bots will fill it -->
+                        <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                            <input type="text" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <!-- Timestamp for time-based bot detection -->
+                        <input type="hidden" name="formLoadTime" value="">
+
                         <div class="form-group">
                             <label class="form-label" for="name">Your Name *</label>
                             <input type="text" id="name" name="name" class="form-input" placeholder="Sarah Mitchell"

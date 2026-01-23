@@ -3,6 +3,30 @@
 
 import nodemailer from 'nodemailer';
 
+// Simple in-memory rate limiter (resets on cold starts)
+const rateLimitMap = new Map();
+const RATE_LIMIT_WINDOW = 10 * 60 * 1000; // 10 minutes
+const MAX_REQUESTS_PER_WINDOW = 5;
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW;
+
+  if (!rateLimitMap.has(ip)) {
+    rateLimitMap.set(ip, []);
+  }
+
+  const requests = rateLimitMap.get(ip).filter(time => time > windowStart);
+  rateLimitMap.set(ip, requests);
+
+  if (requests.length >= MAX_REQUESTS_PER_WINDOW) {
+    return false; // Rate limited
+  }
+
+  requests.push(now);
+  return true; // Allowed
+}
+
 export default async function handler(req, res) {
   // Only allow POST requests
   if (req.method !== 'POST') {
@@ -13,11 +37,33 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
+  // Rate limiting check
+  const clientIP = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'unknown';
+  if (!checkRateLimit(clientIP)) {
+    console.log('Rate limit exceeded for:', clientIP);
+    return res.status(429).json({ error: 'Too many requests. Please try again later.' });
+  }
+
   try {
     const { formType, formData } = req.body;
 
     if (!formType || !formData) {
       return res.status(400).json({ error: 'Missing formType or formData' });
+    }
+
+    // SPAM CHECK: Honeypot field should be empty
+    if (formData.website) {
+      console.log('Honeypot triggered - spam detected');
+      return res.status(200).json({ message: 'Email sent successfully' }); // Fake success
+    }
+
+    // SPAM CHECK: Form submission time (should be > 3 seconds)
+    if (formData.formLoadTime) {
+      const timeDiff = Date.now() - parseInt(formData.formLoadTime);
+      if (timeDiff < 3000) {
+        console.log('Too fast submission - spam detected');
+        return res.status(200).json({ message: 'Email sent successfully' }); // Fake success
+      }
     }
 
     // Build email content based on form type

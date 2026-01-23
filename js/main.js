@@ -182,6 +182,12 @@ function initForms() {
     const forms = document.querySelectorAll('form[data-validate]');
 
     forms.forEach(form => {
+        // Set form load timestamp for bot detection
+        const timestampField = form.querySelector('input[name="formLoadTime"]');
+        if (timestampField) {
+            timestampField.value = Date.now();
+        }
+
         form.addEventListener('submit', handleFormSubmit);
     });
 }
@@ -193,6 +199,39 @@ async function handleFormSubmit(e) {
     const formData = new FormData(form);
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalBtnText = submitBtn ? submitBtn.textContent : '';
+
+    // SPAM PROTECTION: Check honeypot field
+    const honeypot = form.querySelector('input[name="website"]');
+    if (honeypot && honeypot.value) {
+        // Bot detected - silently fail without alerting the bot
+        console.log('Spam detected');
+        form.innerHTML = `
+            <div class="form-success">
+                <div class="form-success-icon">✓</div>
+                <h4>Thank You!</h4>
+                <p>We'll be in touch soon.</p>
+            </div>
+        `;
+        return;
+    }
+
+    // SPAM PROTECTION: Check submission time (must be > 3 seconds)
+    const formLoadTime = formData.get('formLoadTime');
+    if (formLoadTime) {
+        const timeDiff = Date.now() - parseInt(formLoadTime);
+        if (timeDiff < 3000) {
+            // Too fast - likely a bot
+            console.log('Spam detected - too fast');
+            form.innerHTML = `
+                <div class="form-success">
+                    <div class="form-success-icon">✓</div>
+                    <h4>Thank You!</h4>
+                    <p>We'll be in touch soon.</p>
+                </div>
+            `;
+            return;
+        }
+    }
 
     // Basic validation
     let isValid = true;
