@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Voice of Counsel</title>
+    <meta name="description"
+        content="Have questions about the Attorney Thought Leadership Machine? Get in touch with our team.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: var(--space-6) 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-3);
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .form-success {
+            text-align: center;
+            padding: var(--space-10);
+        }
+
+        .form-success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+            font-size: var(--text-3xl);
+            color: var(--bg-primary);
+        }
+
+        .form-success h4 {
+            margin-bottom: var(--space-4);
+            color: var(--gold-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚖</span>
+                Voice of Counsel
+            </a>
+
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="use-cases.html">Use Cases</a>
+                <a href="demo.html">Agent Service</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+
+            <a href="demo.html" class="btn btn-primary header-cta">Claim My Machine →</a>
+
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="use-cases.html">Use Cases</a>
+        <a href="demo.html">Agent Service</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Contact Section -->
+    <section class="contact-section section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h1>Get In <span class="text-gradient">Touch</span></h1>
+                <p>Have questions? We're here to help.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info reveal">
+                    <h3>Contact Information</h3>
+                    <p>Ready to transform your LinkedIn presence? Reach out and we'll be in touch within 24 hours.</p>
+
+                    <div class="contact-method">
+                        <div class="contact-method-icon">📧</div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--text-primary);">Email Us</div>
+                            <div style="color: var(--text-secondary);">hello@voiceofcounsel.com</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-method-icon">📅</div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--text-primary);">Schedule a Demo</div>
+                            <div style="color: var(--text-secondary);"><a href="demo.html"
+                                    style="color: var(--gold-primary);">Book your personalized demo →</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-method-icon">⏰</div>
+                        <div>
+                            <div style="font-weight: 600; color: var(--text-primary);">Response Time</div>
+                            <div style="color: var(--text-secondary);">Within 24 hours on business days</div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: var(--space-8); padding: var(--space-6);">
+                        <h4 style="margin-bottom: var(--space-4);">Looking to Get Started?</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">The fastest way to see
+                            the Attorney Thought Leadership Machine in action is to schedule a personalized demo.</p>
+                        <a href="demo.html" class="btn btn-primary" style="width: 100%;">Schedule Demo →</a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="card reveal" style="padding: var(--space-10);">
+                    <h3 style="margin-bottom: var(--space-6);">Send Us a Message</h3>
+
+                    <form data-validate>
+                        <div class="form-group">
+                            <label class="form-label" for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Sarah Mitchell"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-input"
+                                placeholder="sarah@lawfirm.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject *</label>
+                            <select id="subject" name="subject" class="form-select" required>
+                                <option value="">Select a topic...</option>
+                                <option value="demo">Schedule a Demo</option>
+                                <option value="pricing">Pricing Question</option>
+                                <option value="technical">Technical Question</option>
+                                <option value="partnership">Partnership Inquiry</option>
+                                <option value="press">Press & Media</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Your Message *</label>
+                            <textarea id="message" name="message" class="form-textarea"
+                                placeholder="Tell us how we can help..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                            Send Message →
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container container-narrow">
+            <div class="section-header reveal">
+                <h2>Frequently Asked <span class="text-gradient">Questions</span></h2>
+            </div>
+
+            <div class="reveal">
+                <div class="faq-item">
+                    <div class="faq-question">How does the voice cloning technology work?</div>
+                    <div class="faq-answer">During your 2-week onboarding, we analyze your existing writing—articles,
+                        briefs, emails, speaking transcripts—to train the AI on your specific voice, arguments, word
+                        choices, and perspective. The result is content that sounds like you wrote it on a good day.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Is the content compliant with bar advertising rules?</div>
+                    <div class="faq-answer">Yes. Every piece of content goes through our built-in bar compliance and
+                        ethics checking system. We verify against advertising and ethics rules for your jurisdiction
+                        before you ever see it.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What if the content doesn't sound like me?</div>
+                    <div class="faq-answer">That's what the "Sounds Like Me" Guarantee is for. We refine until you
+                        literally cannot tell whether you wrote it or the agent did. If we can't get there, you get a
+                        full refund—no questions asked.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How long does setup take?</div>
+                    <div class="faq-answer">The voice training period takes approximately 2 weeks. During this time,
+                        we're training your agents on your specific style and customizing the system for your practice
+                        area. After that, your first LinkedIn post can go live immediately.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Why is it a one-time payment instead of monthly?</div>
+                    <div class="faq-answer">Unlike human agencies, AI agents don't require salaries, benefits, or
+                        management attention. Once trained on your voice, they operate at marginal cost approaching
+                        zero. We pass this efficiency to you rather than charging ongoing fees.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can I really only spend 90 seconds per day?</div>
+                    <div class="faq-answer">Yes. The agents do the research, write the content, and verify compliance.
+                        You review for 90 seconds, make any small tweaks you want, and click post. That's it.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What practice areas do you support?</div>
+                    <div class="faq-answer">We support all major practice areas including Employment Law, Estate
+                        Planning, Cybersecurity & Privacy, IP & Patent, Personal Injury, Corporate M&A, Real Estate,
+                        Tax, Healthcare, and Financial Services. The system customizes to your specific specialty.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do you verify citations and sources?</div>
+                    <div class="faq-answer">The Intelligence Agent cross-references Westlaw and LexisNexis databases for
+                        citation verification. Case names are checked for current status. Statutes are verified for
+                        amendments. You'll never post a reference to a case that was overturned.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="final-cta-section">
+        <div class="container reveal">
+            <h2>Ready to <span class="text-gradient">Get Started?</span></h2>
+            <p
+                style="color: var(--text-secondary); font-size: var(--text-lg); max-width: 600px; margin: 0 auto var(--space-8);">
+                The fastest way to see the system in action is to schedule a personalized demo.
+            </p>
+            <a href="demo.html" class="btn btn-primary btn-large animate-glow">
+                Schedule My Demo →
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon">⚖</span>
+                        Voice of Counsel
+                    </div>
+                    <p>AI-powered thought leadership for busy attorneys. Build your personal brand in 90 seconds a day.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Company</h5>
+                    <a href="about.html">About</a>
+                    <a href="use-cases.html">Use Cases</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Product</h5>
+                    <a href="demo.html">Agent Service</a>
+                    <a href="index.html#how-it-works">How It Works</a>
+                    <a href="index.html#pricing">Pricing</a>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Legal</h5>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Ethics Compliance</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 voiceofcounsel.com. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

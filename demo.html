@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Attorney Thought Leadership Machine | Voice of Counsel</title>
+    <meta name="description"
+        content="For Partners, Attorneys, Boutique Firms, In-house Counsel who are too busy to write LinkedIn posts but too smart to stay invisible. Build thought leadership in 90 seconds/day.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* ============================================
+           AGORA-STYLE SALES LETTER
+           Classic direct response design for maximum readability
+           ============================================ */
+
+        /* Hero Header Section - Dark for impact */
+        .sales-hero {
+            background: var(--bg-primary);
+            padding: var(--space-16) var(--space-6);
+            text-align: center;
+        }
+
+        .sales-hero .lead-in {
+            color: var(--gold-light);
+            font-style: italic;
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-8);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sales-hero h1 {
+            font-size: var(--text-4xl);
+            line-height: 1.2;
+            color: var(--text-primary);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .sales-hero h1 {
+                font-size: var(--text-5xl);
+            }
+        }
+
+        /* Main Body - Light background for readability (Agora style) */
+        .sales-body {
+            background: #FFFDF8;
+            padding: var(--space-12) var(--space-6);
+        }
+
+        .sales-letter {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Typography for light background */
+        .sales-letter p {
+            color: #2d2d2d;
+            font-size: var(--text-lg);
+            line-height: 1.9;
+            margin-bottom: var(--space-6);
+        }
+
+        .sales-letter strong {
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .sales-letter em {
+            color: #8B6914;
+            font-style: italic;
+        }
+
+        /* Section Headers */
+        .sales-letter h2 {
+            font-size: var(--text-2xl);
+            margin-top: var(--space-16);
+            margin-bottom: var(--space-6);
+            padding-top: var(--space-8);
+            border-top: 2px solid #e8e0cc;
+            color: #1a1a1a;
+        }
+
+        @media (min-width: 768px) {
+            .sales-letter h2 {
+                font-size: var(--text-3xl);
+            }
+        }
+
+        .sales-letter h3 {
+            font-size: var(--text-xl);
+            margin-top: var(--space-10);
+            margin-bottom: var(--space-4);
+            color: #8B6914;
+        }
+
+        /* Lists */
+        .sales-letter ul {
+            margin: var(--space-6) 0;
+            padding-left: 0;
+        }
+
+        .sales-letter ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-3) 0;
+            color: #2d2d2d;
+            font-size: var(--text-lg);
+            line-height: 1.7;
+        }
+
+        .sales-letter ul li::before {
+            content: '✓';
+            color: #8B6914;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Highlight Callout Boxes - Attention grabbers */
+        .sales-letter .highlight-box {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFF5D6 100%);
+            border-left: 5px solid #d8b23d;
+            padding: var(--space-6) var(--space-8);
+            margin: var(--space-8) 0;
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .sales-letter .highlight-box p {
+            margin-bottom: 0;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        /* Blockquotes - Testimonial style */
+        .sales-letter blockquote {
+            background: linear-gradient(135deg, #f8f6f0 0%, #f5f3ed 100%);
+            border-left: 5px solid #d8b23d;
+            padding: var(--space-6) var(--space-8);
+            margin: var(--space-8) 0;
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+            font-style: italic;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .sales-letter blockquote p {
+            color: #3d3d3d;
+            margin-bottom: var(--space-4);
+        }
+
+        .sales-letter blockquote p:last-child {
+            margin-bottom: 0;
+            font-size: var(--text-sm);
+            color: #666;
+            font-style: normal;
+        }
+
+        /* Agent Feature Blocks */
+        .sales-letter .agent-block {
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0ede5 100%);
+            border: 2px solid #e8e0cc;
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin: var(--space-8) 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .sales-letter .agent-block::before {
+            display: none;
+        }
+
+        .sales-letter .agent-block h3 {
+            color: #1a1a1a;
+            margin-top: 0;
+        }
+
+        .sales-letter .agent-block p {
+            color: #3d3d3d;
+        }
+
+        .sales-letter .agent-block ul li {
+            color: #3d3d3d;
+            border-bottom: 1px solid #e8e0cc;
+        }
+
+        .sales-letter .agent-block ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* Timeline Blocks */
+        .sales-letter .timeline-block {
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0ede5 100%);
+            border: 2px solid #e8e0cc;
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin: var(--space-8) 0;
+        }
+
+        .sales-letter .timeline-block .timeline-item {
+            display: flex;
+            gap: var(--space-4);
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid #e8e0cc;
+        }
+
+        .sales-letter .timeline-block .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .sales-letter .timeline-block .time {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: #8B6914;
+            min-width: 100px;
+        }
+
+        .sales-letter .timeline-block .event {
+            color: #3d3d3d;
+        }
+
+        /* Price Reveal Section */
+        .sales-letter .price-reveal {
+            text-align: center;
+            padding: var(--space-12) 0;
+            margin: var(--space-10) 0;
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFF5D6 100%);
+            border-radius: var(--radius-xl);
+            border: 2px solid #d8b23d;
+        }
+
+        .sales-letter .price-reveal .price {
+            font-family: var(--font-display);
+            font-size: var(--text-6xl);
+            font-weight: 800;
+            color: #8B6914;
+            display: block;
+            margin-bottom: var(--space-4);
+        }
+
+        @media (min-width: 768px) {
+            .sales-letter .price-reveal .price {
+                font-size: var(--text-7xl);
+            }
+        }
+
+        .sales-letter .price-reveal .price-note {
+            font-size: var(--text-xl);
+            color: #3d3d3d;
+        }
+
+        .sales-letter .price-reveal .price-note strong {
+            color: #8B6914;
+        }
+
+        /* CTA Sections */
+        .sales-letter .cta-section {
+            text-align: center;
+            padding: var(--space-12) 0;
+            margin: var(--space-10) 0;
+            border-top: 2px solid #e8e0cc;
+            border-bottom: 2px solid #e8e0cc;
+        }
+
+        /* Signature Block */
+        .sales-letter .signature {
+            margin-top: var(--space-12);
+            padding-top: var(--space-8);
+            border-top: 2px solid #e8e0cc;
+        }
+
+        .sales-letter .signature .name {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: #8B6914;
+            margin-bottom: var(--space-2);
+        }
+
+        .sales-letter .signature .title {
+            color: #666;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+        }
+
+        /* PS Section - Important for Agora style */
+        .sales-letter .ps-section {
+            margin-top: var(--space-12);
+            padding: var(--space-8);
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0ede5 100%);
+            border: 2px solid #e8e0cc;
+            border-radius: var(--radius-xl);
+        }
+
+        .sales-letter .ps-section p {
+            font-size: var(--text-base);
+            margin-bottom: var(--space-4);
+            color: #3d3d3d;
+        }
+
+        .sales-letter .ps-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Who Is For / Not For Lists */
+        .sales-letter h3[style*="27ae60"] {
+            color: #27ae60 !important;
+        }
+
+        .sales-letter h3[style*="e74c3c"] {
+            color: #c0392b !important;
+        }
+
+        .sales-letter ul[style*="list-style: none"] li span[style*="e74c3c"] {
+            color: #c0392b !important;
+        }
+
+        /* Special emphasis paragraphs */
+        .sales-letter p[style*="text-xl"],
+        .sales-letter p[style*="text-2xl"] {
+            color: #1a1a1a !important;
+        }
+
+        .sales-letter p[style*="gold-primary"] {
+            color: #8B6914 !important;
+        }
+
+        /* Form Success */
+        .form-success {
+            text-align: center;
+            padding: var(--space-10);
+        }
+
+        .form-success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+            font-size: var(--text-3xl);
+            color: #1a1a1a;
+        }
+
+        .form-success h4 {
+            margin-bottom: var(--space-4);
+            color: #8B6914;
+        }
+
+        /* Override gold-light color for light background */
+        .sales-letter [style*="gold-light"] {
+            color: #8B6914 !important;
+        }
+
+        /* Inline style overrides for specific elements */
+        .sales-letter .agent-block [style*="gold-light"] {
+            color: #a67c00 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚖</span>
+                Voice of Counsel
+            </a>
+
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="use-cases.html">Use Cases</a>
+                <a href="demo.html" class="active">Agent Service</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a href="#enrollment" class="btn btn-primary header-cta">Claim My Machine →</a>
+
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="use-cases.html">Use Cases</a>
+        <a href="demo.html">Agent Service</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Sales Letter Content -->
+    <main style="padding-top: var(--header-height);">
+
+        <!-- Hero Section - Dark background for impact -->
+        <section class="sales-hero">
+            <p class="lead-in">
+                For Partners, Attorneys, Boutique Firms, In-house Counsel and Legal Consultants who are too busy to
+                write LinkedIn posts... but too smart to stay invisible while competitors get famous...
+            </p>
+
+            <h1>The Attorney Who Gets Seen, Gets Hired. <span class="text-gradient">Here's How to Get Seen Without
+                    Writing a Word.</span></h1>
+        </section>
+
+        <!-- Main Body - Light background for easy reading (Agora style) -->
+        <section class="sales-body">
+            <article class="sales-letter">
+
+                <p>There's a quiet war happening on LinkedIn right now.</p>
+
+                <p>And most attorneys are losing it without even knowing they're in the fight.</p>
+
+                <p>While you're buried in depositions, contract reviews, and client calls... <strong>your competitors
+                        are
+                        becoming famous.</strong></p>
+
+                <p>Not because they're better lawyers. Not because they have better credentials.</p>
+
+                <p>Because they show up. Consistently. With insights that make prospective clients think: <em>"This is
+                        the
+                        person I need to call."</em></p>
+
+                <p>Here's the uncomfortable truth: <strong>the attorney who gets seen, gets hired.</strong></p>
+
+                <p>I'm about to show you how busy attorneys are making that happen—publishing daily, staying
+                    top-of-mind,
+                    attracting inbound leads—while investing just 90 seconds per day.</p>
+
+                <p>Read this letter in the next 14 minutes. If what I show you makes sense, we should talk. If not, no
+                    worries.</p>
+
+                <p>But before I explain the system, let me address the thing you're already thinking:</p>
+
+                <div class="highlight-box">
+                    <p><strong>"Great, another AI tool that's going to make me sound like a robot."</strong></p>
+                    <p style="margin-top: var(--space-4); margin-bottom: 0;">Fair. That's exactly why this is different.
+                    </p>
+                </div>
+
+                <!-- Voice Cloning Section -->
+                <h2>Why This Won't Sound Like ChatGPT on a Bad Day</h2>
+
+                <p>I'm going to explain something that separates our system from every AI tool you've tried.</p>
+
+                <p>When you work with us, we spend the first two weeks doing nothing but <em>training your agents on
+                        YOU.</em></p>
+
+                <p>Not on "attorney content." Not on legal industry templates. On <strong>YOU</strong>.</p>
+
+                <p>Your writing samples. Your past articles. Your emails. Your briefs. Your speaking transcripts. The
+                    way
+                    you argue. The words you choose. The rhythm of your sentences. The perspectives that make colleagues
+                    say
+                    "that sounds like something you'd say."</p>
+
+                <p>We're not training a general AI. We're training <em>your</em> AI.</p>
+
+                <p><strong>We call it Attorney Voice Cloning.</strong></p>
+
+                <p>Our AI content generation platform is trained specifically on legal content, with proprietary voice
+                    cloning technology that captures your unique style. It's not a template. It's not a "professional
+                    tone"
+                    setting. It's <em>you</em>, amplified.</p>
+
+                <p>The result? Posts that sound like you wrote them on a good day—when you had time to think, when the
+                    words
+                    came easily, when you weren't simultaneously preparing for a deposition and reviewing a merger
+                    agreement.</p>
+
+                <blockquote>
+                    <p>"The NLRB just dropped a ruling that's going to make every HR director in manufacturing very
+                        uncomfortable. Here's why—and what you should tell your clients before they call you in a
+                        panic..."
+                    </p>
+                    <p>— Generated for a labor and employment attorney. He changed two words before posting. Said it
+                        sounded
+                        more like him than drafts he'd written himself on tired Friday afternoons.</p>
+                </blockquote>
+
+                <p>If the first drafts don't match your voice? We refine. And refine again. Until you genuinely cannot
+                    tell
+                    whether you wrote it or the agent did.</p>
+
+                <p>I'm telling you this now—before I explain anything else—because if this one thing isn't true, nothing
+                    else matters.</p>
+
+                <!-- Origin Story -->
+                <h2>I Wasn't Supposed to End Up in Legal Marketing</h2>
+
+                <p>I started as a marketer for property lawyers. Nothing fancy. Just trying to help firms get clients.
+                </p>
+
+                <p>But in 2018, everything changed.</p>
+
+                <p>We hosted our first cybercrime event at the PwC Innovation Centre. We called it The CIFI. The room
+                    was
+                    full of lawyers, compliance officers, executives—people who needed to understand the intersection of
+                    law
+                    and technology.</p>
+
+                <p>During a break, I met a lawyer who blew my mind.</p>
+
+                <p>Not because she was impressive—she was. A partner at a top firm. Sharp, skeptical, accomplished.</p>
+
+                <p>But because of what she said about LinkedIn.</p>
+
+                <div class="highlight-box">
+                    <p><strong>"I think it's a waste of space."</strong></p>
+                </div>
+
+                <p>She told me recruiters hounded her there. She worried old colleagues and clients would see her and
+                    think
+                    she was making a fool of herself. She didn't want to look desperate. She thought the whole platform
+                    was
+                    beneath her.</p>
+
+                <p>"I rely on referrals," she said. "That's how I've always grown."</p>
+
+                <p>I asked her one question that changed everything:</p>
+
+                <p style="font-size: var(--text-xl); color: #8B6914;"><em>"How did you end up at this
+                        event?"</em></p>
+
+                <p>She laughed. "Someone shared your content. I kept seeing your posts. Eventually I was curious."</p>
+
+                <p>The irony hung in the air.</p>
+
+                <p>The system that got her into that room—content, visibility, showing up consistently—was exactly what
+                    she
+                    was refusing to use for herself.</p>
+
+                <p>That conversation stuck with me for years. Because I realized: if SHE was thinking this way—a smart,
+                    successful, skeptical attorney at the peak of her career—then <strong>hundreds of others were
+                        too.</strong></p>
+
+                <p>They weren't lazy. They weren't technophobic. They were <em>busy</em>. And everything available to
+                    help
+                    them—agencies, freelancers, AI tools—was making things worse, not better.</p>
+
+                <p>I made it my mission to solve this problem.</p>
+
+                <!-- Honesty Section -->
+                <h2>Let Me Be Honest With You</h2>
+
+                <p>That mission led to 14 years of legal marketing. Events across multiple continents. Deep work with
+                    firms
+                    on regulatory compliance, cybercrime, and emerging legal trends.</p>
+
+                <p>And finally, the realization that the only way to make thought leadership accessible to busy
+                    attorneys
+                    was to <strong>remove them from the equation entirely.</strong></p>
+
+                <p>Not by replacing their thinking—but by capturing it.</p>
+
+                <p>That's what the Attorney Thought Leadership Machine does.</p>
+
+                <p>Now, I could fill this page with case studies and testimonials. I don't have them yet.</p>
+
+                <p>We've tested this system with a small group of attorneys. The early results are encouraging—one
+                    attorney
+                    told me he received his first inbound LinkedIn inquiry in three years. Another said it "finally
+                    solved
+                    the thing I've been avoiding for a decade."</p>
+
+                <p>But I won't manufacture proof I don't have. You're an attorney. You can smell BS from across the
+                    courtroom. So I'm not going to insult your intelligence with made-up numbers or borrowed
+                    credibility.
+                </p>
+
+                <p>What I CAN promise is this:</p>
+
+                <div class="highlight-box">
+                    <p><strong>If the content doesn't sound like you, we fix it until it does—or you pay
+                            nothing.</strong>
+                    </p>
+                </div>
+
+                <p>What I DO have is 14 years of experience, a system that works, and a guarantee that eliminates your
+                    risk.
+                </p>
+
+                <!-- Problem Section -->
+                <h2>Here's the Problem (and Why Everything You've Tried Has Failed)</h2>
+
+                <p>You already know LinkedIn matters. This isn't news.</p>
+
+                <p>According to a 2024 LinkedIn study, <strong>71% of in-house counsel research outside counsel on
+                        social
+                        media before making hiring decisions.</strong> They're looking for evidence of expertise. If
+                    your
+                    profile is dormant—or worse, nonexistent—they move on. You never know they were there.</p>
+
+                <p>Research from Edelman and LinkedIn found that <strong>65% of B2B decision-makers say thought
+                        leadership
+                        content directly impacts their purchase decisions.</strong> In legal terms: your content
+                    influences
+                    whether you get the call.</p>
+
+                <p>And a study published in the Harvard Business Review showed that <strong>prospects consume an average
+                        of
+                        11 pieces of content before engaging with a service provider.</strong> If you've produced none
+                    of
+                    that content, you've removed yourself from consideration.</p>
+
+                <p>You KNOW this. The question is: why aren't you doing anything about it?</p>
+
+                <p>I suspect I know the answer, because I've heard it from hundreds of attorneys:</p>
+
+                <p style="font-size: var(--text-2xl); color: #1a1a1a; text-align: center; margin: var(--space-8) 0;">
+                    <strong>"I don't have time."</strong>
+                </p>
+
+                <p>This is not an excuse. It's a statement of economic reality.</p>
+
+                <p>You bill at $400, $600, maybe $800 per hour. Writing a thoughtful LinkedIn post takes 45 minutes to 2
+                    hours. Even at conservative rates, one post costs you $300 to $1,600 in opportunity.</p>
+
+                <p>Multiply that by the 20-25 posts per month needed for real visibility, and the math becomes absurd.
+                </p>
+
+                <p>No rational attorney would make that trade.</p>
+
+                <p>And yet the alternative—invisibility—carries its own costs. They're just harder to count.</p>
+
+                <p>Every month of silence, someone less qualified is getting more visible. Every year of relying purely
+                    on
+                    referrals, your pipeline gets a little more fragile. Every day you're not present, a competitor is
+                    becoming the "go-to expert" in your space.</p>
+
+                <p><strong>The invisible tax of staying invisible compounds daily.</strong></p>
+
+                <!-- Failed Solutions -->
+                <h2>The Failed Solutions (And Why They Keep Failing)</h2>
+
+                <p>Before I tell you what actually works, let me walk through what doesn't.</p>
+
+                <h3>"I'll write the posts myself."</h3>
+
+                <p>You've tried this. I suspect you have 14 draft posts sitting in your notes app right now, each
+                    representing a moment of inspiration followed by interruption.</p>
+
+                <p>The problem isn't commitment. It's context.</p>
+
+                <p>You work in an environment of constant interruption. Writing requires sustained attention and
+                    creative
+                    space. These conditions don't exist in the practice of law.</p>
+
+                <p>The posts never get finished. The inspiration fades. Another month passes, and you're still "planning
+                    to
+                    do more on LinkedIn."</p>
+
+                <h3>"I'll hire a marketing agency."</h3>
+
+                <p>This fails for a different reason: expertise asymmetry.</p>
+
+                <p>I've reviewed hundreds of agency-produced posts for attorneys. The majority reveal a fundamental
+                    problem:
+                    <strong>general marketers don't understand legal nuance.</strong>
+                </p>
+
+                <p>They call motions "filings." They confuse plaintiffs with defendants. They produce content that
+                    sounds
+                    reasonable to civilians but embarrassing to anyone with a law degree.</p>
+
+                <p>You hire an agency for $2,000-$5,000/month, receive drafts that require extensive revision, spend as
+                    much
+                    time editing as you would writing, and eventually just... stop responding to their emails.</p>
+
+                <h3>"I'll use ChatGPT."</h3>
+
+                <p>Generic AI produces generic content indistinguishable from every other AI-generated post in your
+                    feed.
+                </p>
+
+                <p>The problem isn't capability. It's training.</p>
+
+                <p>Out-of-the-box AI doesn't know your expertise, your style, your arguments, or the voice that makes
+                    your
+                    writing recognizably yours. It doesn't understand state bar compliance. It doesn't verify citations.
+                    It
+                    doesn't know what will resonate with your specific audience.</p>
+
+                <h3>"I'll have my associate do it."</h3>
+
+                <p>Associates are smart. They're also inexperienced.</p>
+
+                <p>Their posts read like law review articles: technically accurate, aesthetically cautious, devoid of
+                    the
+                    perspective that only comes from decades in practice.</p>
+
+                <p>Thought leadership requires the leader's thoughts. Delegation fails not from lack of effort but from
+                    absence of authority.</p>
+
+                <!-- Solution Intro -->
+                <h2>A Different Approach</h2>
+
+                <p>The attorneys who consistently build visibility don't have more time. They're not better writers.
+                    They're
+                    not more disciplined.</p>
+
+                <p><strong>They have systems.</strong></p>
+
+                <p>They have invisible infrastructure running in the background—surfacing topics, capturing their
+                    perspectives, creating content, maintaining cadence, ensuring compliance. While they're in
+                    depositions
+                    and client meetings, their thought leadership machine keeps running.</p>
+
+                <p>For most attorneys, such infrastructure has been economically impossible. The cost of a human team
+                    capable of performing these functions typically exceeds $3,000 monthly—often approaching $7,000 for
+                    comprehensive coverage.</p>
+
+                <p><strong>That barrier has fallen.</strong></p>
+
+                <!-- The Machine -->
+                <h2>Introducing the Attorney Thought Leadership Machine</h2>
+
+                <p>Over the past 18 months, we've codified 14 years of legal marketing expertise into <strong>three
+                        specialized AI agents</strong> that work together seamlessly.</p>
+
+                <p>These aren't chatbots. They're purpose-built systems, each designed to perform specific
+                    functions—running
+                    continuously, requiring minimal input, producing output trained on your specific voice.</p>
+
+                <p>Together, they do the research, create the content, verify compliance, and deliver it ready to
+                    publish.
+                </p>
+
+                <div class="highlight-box">
+                    <p><strong>Your only job: review for 90 seconds and click post.</strong></p>
+                </div>
+
+                <!-- Agent 1 -->
+                <div class="agent-block">
+                    <h3 style="margin-top: 0;">Agent One: The Intelligence Agent</h3>
+                    <p style="font-style: italic; color: #a67c00;">"Imagine walking into a partner meeting
+                        knowing
+                        more about this morning's news than anyone else in the room."</p>
+
+                    <p>Three times daily—morning, midday, evening—it scans every major news outlet, legal publication,
+                        industry journal, and public court docket relevant to your practice area. It identifies breaking
+                        news, regulatory changes, landmark rulings, and emerging trends.</p>
+
+                    <ul>
+                        <li><strong>Content That Sounds Like You</strong> — Every piece is generated in your trained
+                            voice,
+                            not generic AI output</li>
+                        <li><strong>Never Worry About Embarrassing Errors</strong> — Citation verification
+                            cross-references
+                            Westlaw and LexisNexis databases</li>
+                        <li><strong>Built-in Bar Compliance</strong> — Automatic review against advertising and ethics
+                            rules
+                            for your jurisdiction</li>
+                        <li><strong>Ready for Your Practice Area</strong> — Whether M&A, employment law, cybersecurity,
+                            IP,
+                            estate planning, or personal injury</li>
+                        <li><strong>Speed When It Matters</strong> — When news breaks, you're ready to comment within
+                            minutes, not hours</li>
+                    </ul>
+                </div>
+
+                <!-- Agent 2 -->
+                <div class="agent-block">
+                    <h3 style="margin-top: 0;">Agent Two: The Newsjacking Agent</h3>
+                    <p style="font-style: italic; color: #a67c00;">"The attorney who comments first owns the
+                        narrative."</p>
+
+                    <p>When breaking news hits your practice area, timing is everything. The first attorney to offer
+                        informed commentary becomes the reference point for discussion.</p>
+
+                    <ul>
+                        <li><strong>Be First, Not Just Present</strong> — Beat competitors to the conversation</li>
+                        <li><strong>One-Click Publishing</strong> — From alert to live post in seconds, not hours</li>
+                        <li><strong>You Refine, Not Write</strong> — The agent provides draft commentary. You spend 90
+                            seconds tweaking.</li>
+                        <li><strong>Demonstrates Expertise in Real-Time</strong> — Show, don't tell, that you're on top
+                            of
+                            developments</li>
+                    </ul>
+
+                    <div class="timeline-block" style="margin-top: var(--space-6);">
+                        <div class="timeline-item"><span class="time">10:00 AM</span><span class="event">Supreme Court
+                                issues a ruling relevant to your practice</span></div>
+                        <div class="timeline-item"><span class="time">10:03 AM</span><span class="event">Newsjacking
+                                Agent
+                                flags it and drafts commentary</span></div>
+                        <div class="timeline-item"><span class="time">10:04 AM</span><span class="event">You receive an
+                                alert with a ready-to-publish post</span></div>
+                        <div class="timeline-item"><span class="time">10:05 AM</span><span class="event">You review for
+                                90
+                                seconds, make one small tweak</span></div>
+                        <div class="timeline-item"><span class="time">10:06 AM</span><span class="event">Click publish.
+                                You're live.</span></div>
+                    </div>
+                </div>
+
+                <!-- Agent 3 -->
+                <div class="agent-block">
+                    <h3 style="margin-top: 0;">Agent Three: The Daily Authority Agent</h3>
+                    <p style="font-style: italic; color: #a67c00;">"Consistency is the invisible architecture
+                        of
+                        trust."</p>
+
+                    <p>This agent publishes content on topics you select—your areas of deepest expertise, the questions
+                        your
+                        clients ask most frequently, the misconceptions that frustrate you in practice.</p>
+
+                    <p>You provide the topics. The agent provides the execution.</p>
+
+                    <p>Every day, a new post appears. Your perspective on contract negotiation. Your analysis of
+                        regulatory
+                        trends. Your thoughts on transaction structures. All in your voice. All without you writing a
+                        word.
+                        All compliance-checked and verified.</p>
+                </div>
+
+                <!-- Day in the Life -->
+                <h2>Here's What Your Day Looks Like</h2>
+
+                <div class="timeline-block">
+                    <div class="timeline-item"><span class="time">7:00 AM</span><span class="event">Your intelligence
+                            briefing hits your inbox. Three-minute read.</span></div>
+                    <div class="timeline-item"><span class="time">7:04 AM</span><span class="event">You spot a relevant
+                            development. The Newsjacking Agent has already drafted a post.</span></div>
+                    <div class="timeline-item"><span class="time">7:05 AM</span><span class="event">You review for 90
+                            seconds. Sounds right. One small adjustment.</span></div>
+                    <div class="timeline-item"><span class="time">7:06 AM</span><span class="event">Click post. You're
+                            live
+                            before your first coffee gets cold.</span></div>
+                    <div class="timeline-item"><span class="time">11:00 AM</span><span class="event">Your daily
+                            authority
+                            post publishes automatically on schedule.</span></div>
+                    <div class="timeline-item"><span class="time">5:30 PM</span><span class="event">You check LinkedIn.
+                            New
+                            comments. A message from a GC who saw your post.</span></div>
+                </div>
+
+                <div class="highlight-box" style="text-align: center;">
+                    <p><strong>Total time investment: 90 seconds.</strong></p>
+                </div>
+
+                <p>What would just 2-3 more qualified inbound leads per month mean for your practice? One new matter?
+                    One
+                    ongoing client relationship? One referral source who now sees you as THE expert in your space?</p>
+
+                <!-- The Investment -->
+                <h2>The Investment</h2>
+
+                <p>Let's talk numbers.</p>
+
+                <p>Agencies charge <strong>$2,000 to $5,000 per month</strong> for content that often embarrasses you.
+                </p>
+
+                <p>That's <strong>$24,000 to $60,000 per year.</strong></p>
+
+                <p>For drafts you end up rewriting anyway.</p>
+
+                <p>We charge...</p>
+
+                <div class="price-reveal">
+                    <span class="price">One Time. Done.</span>
+                    <span class="price-note">Not per month. Not per year. <strong>A single purchase for lifetime
+                            access.</strong></span>
+                </div>
+
+                <p>The agents run until you tell them to stop.</p>
+
+                <p>Let that sink in.</p>
+
+                <p><strong>One billing hour saves you $24,000+ per year.</strong></p>
+
+                <!-- Why Possible -->
+                <h2>Why Is This Possible? (And What's the Catch?)</h2>
+
+                <p>I know what you're thinking. <em>"A one-time purchase versus $24,000-$60,000 per year? What's wrong
+                        with
+                        it?"</em></p>
+
+                <p>Nothing's wrong with it. Here's the economics:</p>
+
+                <p>Unlike human agencies, AI agents don't require salaries, benefits, vacation, or management attention.
+                    Once trained on your voice, they operate at marginal cost approaching zero.</p>
+
+                <p><strong>The real investment was our side:</strong></p>
+
+                <ul>
+                    <li>18 months of R&D building the legal-specific content models</li>
+                    <li>Training on thousands of attorney writing samples across practice areas</li>
+                    <li>Integration with legal research databases for citation verification</li>
+                    <li>Building the bar compliance checking systems</li>
+                </ul>
+
+                <p>That investment is already made. For you, it's just a one-time purchase to access the result.</p>
+
+                <p>We've chosen to pass this efficiency to early adopters rather than capture it as margin. Why? Because
+                    we
+                    need case studies. We need success stories. We need attorneys who will let us share their results.
+                </p>
+
+                <!-- Everything You Get -->
+                <h2>Here's Everything You Get</h2>
+
+                <ul>
+                    <li><strong>The Intelligence Agent</strong> — Three-times-daily monitoring of news sources with
+                        professional briefings</li>
+                    <li><strong>The Newsjacking Agent</strong> — Breaking news transformed into timely commentary in
+                        your
+                        trained voice</li>
+                    <li><strong>The Daily Authority Agent</strong> — Consistent daily posting on your selected topics
+                    </li>
+                    <li><strong>Voice Training Session</strong> — Two-week personalization using Attorney Voice Cloning
+                        technology</li>
+                    <li><strong>Topic Strategy Consultation</strong> — Identify the 12 themes that position you as THE
+                        authority</li>
+                    <li><strong>The Thought Leadership Topic Map</strong> — Your custom content roadmap</li>
+                    <li><strong>90-Day Authority Calendar</strong> — Pre-planned content schedule</li>
+                    <li><strong>Implementation Support</strong> — Technical configuration and setup</li>
+                    <li><strong>Ongoing Refinement</strong> — Continued voice adjustment as you provide feedback</li>
+                </ul>
+
+                <p style="text-align: center; margin-top: var(--space-8);"><strong>Total Value:</strong> $4,000+/month
+                    equivalent<br><strong style="font-size: var(--text-2xl); color: #8B6914;">Your
+                        Investment:
+                        One-time purchase</strong></p>
+
+                <!-- Guarantee -->
+                <h2>The "Sounds Like Me" Guarantee</h2>
+
+                <p>This is the only thing that matters, so I'm making it impossible to get wrong.</p>
+
+                <p>If your agents don't sound like you—like REALLY you, not some watered-down marketing version—we fix
+                    it.
+                    We keep refining until you literally cannot tell whether you wrote it or the agent did.</p>
+
+                <p>How many drafts does it take? <strong>As many as necessary.</strong></p>
+
+                <p>If we can't get there? <strong>Full refund.</strong> No questions. No hoops. No awkward
+                    conversations.
+                </p>
+
+                <div class="highlight-box" style="text-align: center;">
+                    <p><strong>I take the risk. You get the results.</strong></p>
+                </div>
+
+                <!-- Who This Is For -->
+                <h2>Who This Is For</h2>
+
+                <p>Let me be direct about who should and shouldn't use this.</p>
+
+                <h3 style="color: #27ae60;">This IS for you if:</h3>
+                <ul>
+                    <li>You understand that visibility matters in 2026 and beyond</li>
+                    <li>You've been meaning to "do more on LinkedIn" for years</li>
+                    <li>You have genuine expertise worth sharing</li>
+                    <li>You can commit 30 minutes per month to voice refinement</li>
+                    <li>You want a system that runs while you practice law</li>
+                    <li>You're ready to become the go-to thought leader in your space</li>
+                </ul>
+
+                <h3 style="color: #e74c3c;">This is NOT for you if:</h3>
+                <ul style="list-style: none;">
+                    <li style="display: flex; gap: var(--space-3);"><span style="color: #e74c3c;">✕</span> You believe
+                        marketing is beneath you</li>
+                    <li style="display: flex; gap: var(--space-3);"><span style="color: #e74c3c;">✕</span> You plan to
+                        rely
+                        exclusively on referrals forever</li>
+                    <li style="display: flex; gap: var(--space-3);"><span style="color: #e74c3c;">✕</span> You want
+                        leads by
+                        next Tuesday with no long-term strategy</li>
+                    <li style="display: flex; gap: var(--space-3);"><span style="color: #e74c3c;">✕</span> You can't
+                        provide
+                        writing samples for training</li>
+                    <li style="display: flex; gap: var(--space-3);"><span style="color: #e74c3c;">✕</span> You're not
+                        willing to participate in the personalization process</li>
+                </ul>
+
+                <!-- Enrollment Limitations -->
+                <h2>Enrollment Limitations</h2>
+
+                <p>One more thing.</p>
+
+                <p>Because each implementation requires personalized voice training and manual configuration, we can
+                    only
+                    onboard <strong>10 attorneys per month.</strong></p>
+
+                <p>This isn't manufactured scarcity. It's operational reality.</p>
+
+                <p>Each implementation requires two weeks of voice training, manual topic mapping, and one-on-one agent
+                    calibration. We have three team members doing this work. At maximum capacity, that's 10 attorneys
+                    per
+                    month without sacrificing quality.</p>
+
+                <!-- The Decision -->
+                <h2>The Decision</h2>
+
+                <p>Remember that attorney I met at The CIFI in 2018? The one who thought LinkedIn was a waste of space?
+                </p>
+
+                <p>I think about her whenever I write these letters.</p>
+
+                <p>Because she wasn't wrong to be skeptical. Most of what passes for "thought leadership" online IS
+                    garbage.
+                    Most AI content IS generic. Most marketing promises ARE overhyped.</p>
+
+                <p>But her skepticism was also costing her.</p>
+
+                <p>Every month she stayed invisible, someone less qualified was getting more visible. Every year she
+                    relied
+                    purely on referrals, her pipeline got a little more fragile. Every day she wasn't present, she was
+                    ceding ground she'd never get back.</p>
+
+                <p>I couldn't help her back then—the tools didn't exist.</p>
+
+                <p><strong>I can help you now.</strong></p>
+
+                <p>The system is built. The agents are trained. The guarantee protects you completely.</p>
+
+                <p>Here's the thing about visibility: <strong>it compounds.</strong></p>
+
+                <p>The attorney who starts this month is 90 days ahead of the one who starts next month. 180 days ahead
+                    of
+                    the one who waits until next quarter.</p>
+
+                <p>Every day you're not in the conversation, a competitor is claiming the ground you're leaving open.
+                </p>
+
+                <p>Click the button. Or don't.</p>
+
+                <p>But know that this decision has a cost either way.</p>
+                <P><b>To activate your personal suite of AI agents, simply complete the form below to
+                        request a demo and see the quality for yourself.
+                    </b></P>
+                <!-- CTA Section with Form -->
+                <div class="cta-section" id="enrollment">
+                    <h3 style="color: #1a1a1a; margin-bottom: var(--space-6);">Fill Out This Form to Request a Demo
+                    </h3>
+
+                    <div style="max-width: 500px; margin: 0 auto; text-align: left;">
+                        <form data-validate
+                            style="background: linear-gradient(135deg, #f8f6f0 0%, #f0ede5 100%); border: 2px solid #e8e0cc; border-radius: var(--radius-xl); padding: var(--space-8);">
+                            <div class="form-group">
+                                <label class="form-label" for="fullNameDemo" style="color: #1a1a1a;">Full Name *</label>
+                                <input type="text" id="fullNameDemo" name="fullName" class="form-input"
+                                    placeholder="Sarah Mitchell" required
+                                    style="background: #fff; border: 1px solid #d8d0c0; color: #1a1a1a;">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="emailDemo" style="color: #1a1a1a;">Email Address
+                                    *</label>
+                                <input type="email" id="emailDemo" name="email" class="form-input"
+                                    placeholder="sarah@lawfirm.com" required
+                                    style="background: #fff; border: 1px solid #d8d0c0; color: #1a1a1a;">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="firmNameDemo" style="color: #1a1a1a;">Law Firm / Company
+                                    *</label>
+                                <input type="text" id="firmNameDemo" name="firmName" class="form-input"
+                                    placeholder="Mitchell & Partners LLP" required
+                                    style="background: #fff; border: 1px solid #d8d0c0; color: #1a1a1a;">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="practiceAreaDemo" style="color: #1a1a1a;">Primary
+                                    Practice Area *</label>
+                                <select id="practiceAreaDemo" name="practiceArea" class="form-select" required
+                                    style="background: #fff; border: 1px solid #d8d0c0; color: #1a1a1a;">
+                                    <option value="">Select your practice area...</option>
+                                    <option value="employment">Employment Law</option>
+                                    <option value="estate">Estate Planning</option>
+                                    <option value="cybersecurity">Cybersecurity & Privacy</option>
+                                    <option value="ip">IP & Patent</option>
+                                    <option value="personalInjury">Personal Injury</option>
+                                    <option value="corporateMa">Corporate M&A</option>
+                                    <option value="realEstate">Real Estate</option>
+                                    <option value="tax">Tax Law</option>
+                                    <option value="healthcare">Healthcare Law</option>
+                                    <option value="financial">Financial Services</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="phoneDemo" style="color: #1a1a1a;">Phone Number
+                                    (Optional)</label>
+                                <input type="tel" id="phoneDemo" name="phone" class="form-input"
+                                    placeholder="+1 (555) 123-4567"
+                                    style="background: #fff; border: 1px solid #d8d0c0; color: #1a1a1a;">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" style="color: #1a1a1a;">Firm Size *</label>
+                                <div class="form-radio-group" style="color: #3d3d3d;">
+                                    <label class="form-radio" style="color: #3d3d3d;">
+                                        <input type="radio" name="firmSizeDemo" value="solo" required>
+                                        Solo
+                                    </label>
+                                    <label class="form-radio" style="color: #3d3d3d;">
+                                        <input type="radio" name="firmSizeDemo" value="2-14">
+                                        2-14 attorneys
+                                    </label>
+                                    <label class="form-radio" style="color: #3d3d3d;">
+                                        <input type="radio" name="firmSizeDemo" value="15-75">
+                                        15-75 attorneys
+                                    </label>
+                                    <label class="form-radio" style="color: #3d3d3d;">
+                                        <input type="radio" name="firmSizeDemo" value="75+">
+                                        75+ attorneys
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large"
+                                style="width: 100%; margin-top: var(--space-4);">
+                                Click Here to Request a Demo Now →
+                            </button>
+
+                            <p
+                                style="font-size: var(--text-sm); color: #666; text-align: center; margin-top: var(--space-4);">
+                                We'll reach out within 24 hours to schedule your call.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Signature -->
+                <div class="signature">
+                    <p style="font-style: italic; color: #666; margin-bottom: var(--space-4);">Warmly,</p>
+                    <div class="name">Darren Miller</div>
+                    <div class="title">Founder, voiceofcounsel.com<br>14 years in legal marketing. Host of The CIFI at
+                        PwC
+                        Innovation Centre.<br>Builder of invisible systems for visible attorneys.</div>
+                </div>
+
+                <!-- P.S. Section -->
+                <div class="ps-section">
+                    <p><strong>P.S.</strong> Your one-time investment replaces $24,000-$60,000 in annual agency fees.
+                        One
+                        billing
+                        hour to buy back hundreds of hours per year—plus the business development value of consistent
+                        visibility.</p>
+                    <p><strong>P.P.S.</strong> The "Sounds Like Me" Guarantee protects you completely. If the content
+                        doesn't sound like you wrote it, we refine until it does—or return your investment in full. The
+                        risk
+                        is entirely mine.</p>
+                </div>
+
+            </article>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top: var(--space-8);">
+                <p>© 2026 voiceofcounsel.com. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
