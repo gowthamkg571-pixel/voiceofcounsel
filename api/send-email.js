@@ -52,10 +52,14 @@ export default async function handler(req, res) {
     };
 
     // Send email via Forward Email API
+    // Using alias authentication (email:password)
+    const aliasEmail = 'darren@voiceofcounsel.com';
+    const aliasPassword = process.env.FORWARD_EMAIL_PASSWORD || '02088882264';
+
     const response = await fetch('https://api.forwardemail.net/v1/emails', {
       method: 'POST',
       headers: {
-        'Authorization': 'Basic ' + Buffer.from(apiKey + ':').toString('base64'),
+        'Authorization': 'Basic ' + Buffer.from(aliasEmail + ':' + aliasPassword).toString('base64'),
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(emailPayload)
