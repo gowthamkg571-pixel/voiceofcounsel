@@ -238,8 +238,12 @@ async function handleFormSubmit(e) {
     });
 
     try {
-        // Send to serverless function
-        const response = await fetch('/.netlify/functions/send-email', {
+        // Send to serverless function (supports both Vercel and Netlify)
+        const apiEndpoint = window.location.hostname.includes('vercel') || window.location.hostname.includes('voiceofcounsel')
+            ? '/api/send-email'
+            : '/.netlify/functions/send-email';
+
+        const response = await fetch(apiEndpoint, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
