@@ -2,82 +2,88 @@
 // Environment variable required: FORWARD_EMAIL_API_KEY
 
 export default async function handler(req, res) {
-    // Only allow POST requests
-    if (req.method !== 'POST') {
-        return res.status(405).json({ error: 'Method not allowed' });
+  // Only allow POST requests
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  // CORS headers
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  try {
+    const { formType, formData } = req.body;
+
+    if (!formType || !formData) {
+      return res.status(400).json({ error: 'Missing formType or formData' });
     }
 
-    // CORS headers
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    // Build email content based on form type
+    let subject, htmlContent, textContent;
 
-    try {
-        const { formType, formData } = req.body;
-
-        if (!formType || !formData) {
-            return res.status(400).json({ error: 'Missing formType or formData' });
-        }
-
-        // Build email content based on form type
-        let subject, htmlContent, textContent;
-
-        if (formType === 'demo') {
-            subject = `[Demo Request] ${formData.fullName || formData.name} from ${formData.firmName || 'Unknown Firm'}`;
-            htmlContent = buildDemoEmailHtml(formData);
-            textContent = buildDemoEmailText(formData);
-        } else if (formType === 'contact') {
-            subject = `[Contact Form] ${formData.subject} - ${formData.name}`;
-            htmlContent = buildContactEmailHtml(formData);
-            textContent = buildContactEmailText(formData);
-        } else {
-            return res.status(400).json({ error: 'Invalid form type' });
-        }
-
-        // Get API key from environment variable
-        const apiKey = process.env.FORWARD_EMAIL_API_KEY;
-        if (!apiKey) {
-            console.error('FORWARD_EMAIL_API_KEY not configured');
-            return res.status(500).json({ error: 'Server configuration error' });
-        }
-
-        // Prepare the email payload for Forward Email API
-        const emailPayload = {
-            from: 'forms@voiceofcounsel.com',
-            to: 'darren@voiceofcounsel.com',
-            subject: subject,
-            html: htmlContent,
-            text: textContent,
-            replyTo: formData.email
-        };
-
-        // Send email via Forward Email API
-        const response = await fetch('https://api.forwardemail.net/v1/emails', {
-            method: 'POST',
-            headers: {
-                'Authorization': 'Basic ' + Buffer.from(apiKey + ':').toString('base64'),
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(emailPayload)
-        });
-
-        if (!response.ok) {
-            const errorData = await response.text();
-            console.error('Forward Email API error:', errorData);
-            return res.status(500).json({ error: 'Failed to send email' });
-        }
-
-        return res.status(200).json({ message: 'Email sent successfully' });
-
-    } catch (error) {
-        console.error('Error processing form:', error);
-        return res.status(500).json({ error: 'Internal server error' });
+    if (formType === 'demo') {
+      subject = `[Demo Request] ${formData.fullName || formData.name} from ${formData.firmName || 'Unknown Firm'}`;
+      htmlContent = buildDemoEmailHtml(formData);
+      textContent = buildDemoEmailText(formData);
+    } else if (formType === 'contact') {
+      subject = `[Contact Form] ${formData.subject} - ${formData.name}`;
+      htmlContent = buildContactEmailHtml(formData);
+      textContent = buildContactEmailText(formData);
+    } else {
+      return res.status(400).json({ error: 'Invalid form type' });
     }
+
+    // Get API key from environment variable
+    const apiKey = process.env.FORWARD_EMAIL_API_KEY;
+    if (!apiKey) {
+      console.error('FORWARD_EMAIL_API_KEY not configured');
+      return res.status(500).json({ error: 'Server configuration error' });
+    }
+
+    // Prepare the email payload for Forward Email API
+    // Using darren@ as sender since this alias should already exist
+    const emailPayload = {
+      from: 'darren@voiceofcounsel.com',
+      to: 'darren@voiceofcounsel.com',
+      subject: subject,
+      html: htmlContent,
+      text: textContent,
+      replyTo: formData.email
+    };
+
+    // Send email via Forward Email API
+    const response = await fetch('https://api.forwardemail.net/v1/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Basic ' + Buffer.from(apiKey + ':').toString('base64'),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(emailPayload)
+    });
+
+    const responseText = await response.text();
+
+    if (!response.ok) {
+      console.error('Forward Email API error:', response.status, responseText);
+      return res.status(500).json({
+        error: 'Failed to send email',
+        details: responseText,
+        status: response.status
+      });
+    }
+
+    return res.status(200).json({ message: 'Email sent successfully' });
+
+  } catch (error) {
+    console.error('Error processing form:', error);
+    return res.status(500).json({ error: 'Internal server error' });
+  }
 }
 
 // Helper functions to build email content
 
 function buildDemoEmailHtml(data) {
-    return `
+  return `
 <!DOCTYPE html>
 <html>
 <head>
@@ -135,7 +141,7 @@ function buildDemoEmailHtml(data) {
 }
 
 function buildDemoEmailText(data) {
-    return `
+  return `
 NEW DEMO REQUEST - Voice of Counsel
 ====================================
 
@@ -153,7 +159,7 @@ This message was sent from the Voice of Counsel website demo request form.
 }
 
 function buildContactEmailHtml(data) {
-    return `
+  return `
 <!DOCTYPE html>
 <html>
 <head>
@@ -204,7 +210,7 @@ function buildContactEmailHtml(data) {
 }
 
 function buildContactEmailText(data) {
-    return `
+  return `
 NEW CONTACT MESSAGE - Voice of Counsel
 =======================================
 
@@ -222,13 +228,13 @@ This message was sent from the Voice of Counsel website contact form.
 }
 
 function escapeHtml(text) {
-    if (!text) return '';
-    const map = {
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;'
-    };
-    return text.toString().replace(/[&<>"']/g, m => map[m]);
+  if (!text) return '';
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return text.toString().replace(/[&<>"']/g, m => map[m]);
 }
