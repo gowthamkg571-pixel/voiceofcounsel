@@ -1,5 +1,7 @@
-// Vercel API Route to send form data via Forward Email API
-// Environment variable required: FORWARD_EMAIL_API_KEY
+// Vercel API Route to send form data via Forward Email SMTP
+// Uses Nodemailer with Forward Email SMTP settings
+
+import nodemailer from 'nodemailer';
 
 export default async function handler(req, res) {
   // Only allow POST requests
@@ -33,17 +35,20 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid form type' });
     }
 
-    // Get API key from environment variable
-    const apiKey = process.env.FORWARD_EMAIL_API_KEY;
-    if (!apiKey) {
-      console.error('FORWARD_EMAIL_API_KEY not configured');
-      return res.status(500).json({ error: 'Server configuration error' });
-    }
+    // Create SMTP transporter with Forward Email settings
+    const transporter = nodemailer.createTransport({
+      host: 'smtp.forwardemail.net',
+      port: 465,
+      secure: true, // use SSL
+      auth: {
+        user: 'darren@voiceofcounsel.com',
+        pass: process.env.FORWARD_EMAIL_PASSWORD || '02088882264'
+      }
+    });
 
-    // Prepare the email payload for Forward Email API
-    // Using darren@ as sender since this alias should already exist
-    const emailPayload = {
-      from: 'darren@voiceofcounsel.com',
+    // Send email
+    const mailOptions = {
+      from: '"Voice of Counsel" <darren@voiceofcounsel.com>',
       to: 'darren@voiceofcounsel.com',
       subject: subject,
       html: htmlContent,
@@ -51,36 +56,16 @@ export default async function handler(req, res) {
       replyTo: formData.email
     };
 
-    // Send email via Forward Email API
-    // Using alias authentication (email:password)
-    const aliasEmail = 'darren@voiceofcounsel.com';
-    const aliasPassword = process.env.FORWARD_EMAIL_PASSWORD || '02088882264';
-
-    const response = await fetch('https://api.forwardemail.net/v1/emails', {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Basic ' + Buffer.from(aliasEmail + ':' + aliasPassword).toString('base64'),
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(emailPayload)
-    });
-
-    const responseText = await response.text();
-
-    if (!response.ok) {
-      console.error('Forward Email API error:', response.status, responseText);
-      return res.status(500).json({
-        error: 'Failed to send email',
-        details: responseText,
-        status: response.status
-      });
-    }
+    await transporter.sendMail(mailOptions);
 
     return res.status(200).json({ message: 'Email sent successfully' });
 
   } catch (error) {
-    console.error('Error processing form:', error);
-    return res.status(500).json({ error: 'Internal server error' });
+    console.error('Error sending email:', error.message);
+    return res.status(500).json({
+      error: 'Failed to send email',
+      details: error.message
+    });
   }
 }
 
