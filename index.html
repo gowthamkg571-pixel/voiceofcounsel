@@ -1,402 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Attorney Thought Leadership Machine | Build Your Personal Brand in 90 Seconds/Day</title>
-  <meta name="description"
-    content="AI-powered LinkedIn content creation for busy attorneys. Build thought leadership in 90 seconds/day. One-time investment replaces $24,000-$60,000/year in agency fees.">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Attorney Thought Leadership Machine | Voice of Counsel">
-  <meta property="og:description"
-    content="AI-powered LinkedIn content that sounds like you. Build your personal brand without writing a word.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://voiceofcounsel.com">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
-    rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="A connected healthcare companion for your family. Explore care, hospitals, medicines, health records and more.">
+  <title>Carely — Your health, all in one place</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23287cfa'/%3E%3Cpath d='M28 13h8v15h15v8H36v15h-8V36H13v-8h15z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
 </head>
-
 <body>
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">⚖</span>
-        Voice of Counsel
-      </a>
+  <main id="app">
+    <section class="auth-screen" id="auth-screen" hidden>
+      <a class="brand auth-brand" href="#" aria-label="Carely home"><span class="brand-mark">+</span>carely</a>
+      <div class="auth-card">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR HEALTH, IN GOOD HANDS</div>
+        <h1 id="auth-title">Welcome to a healthier you.</h1>
+        <p class="muted" id="auth-copy">Sign in to your personal health space.</p>
+        <form id="auth-form" class="stack-form">
+          <label class="field-label" for="auth-name" id="name-label" hidden>Full name</label>
+          <input class="input" id="auth-name" name="name" autocomplete="name" placeholder="Your full name" hidden>
+          <label class="field-label" for="auth-email">Email address</label>
+          <input class="input" id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label class="field-label" for="auth-password">Password</label>
+          <input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+          <div class="inline-error" id="auth-error" role="alert"></div>
+          <button class="button button-primary button-wide" type="submit" id="auth-submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-copy">New to Carely?</span> <button class="text-button" id="auth-switch" type="button">Create an account</button></p>
+        <p class="privacy-note"><span class="icon-lock">◇</span> Your information stays on this device in this demo.</p>
+      </div>
+      <p class="auth-disclaimer">Carely is a demonstration experience and is not a substitute for professional medical advice.</p>
+    </section>
 
-      <nav class="nav">
-        <a href="index.html" class="active">Home</a>
-        <a href="about.html">About</a>
-        <a href="use-cases.html">Use Cases</a>
-        <a href="demo.html">Agent Service</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="#" data-page="overview"><span class="brand-mark">+</span>carely<span class="brand-period">.</span></a>
+        <div class="sidebar-caption">YOUR SPACE</div>
+        <nav class="side-nav" id="side-nav" aria-label="Main navigation"></nav>
+        <div class="sidebar-bottom">
+          <div class="side-help"><div class="help-icon">✳</div><strong>Here when you need us</strong><span>Find the right care for every moment.</span><button data-page="homecare">Explore home care <span>↗</span></button></div>
+          <button class="profile-button" id="profile-button"><span class="avatar" id="sidebar-avatar">A</span><span class="profile-text"><strong id="sidebar-name">Aarav Mehta</strong><small>Personal profile</small></span><span class="more-dots">···</span></button>
+        </div>
+      </aside>
 
-      <a href="demo.html" class="btn btn-primary header-cta">Claim My Machine →</a>
-
-      <button class="mobile-toggle" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <section class="main-area">
+        <header class="topbar">
+          <button class="mobile-brand brand" data-page="overview"><span class="brand-mark">+</span>carely<span class="brand-period">.</span></button>
+          <div class="location-pill"><span class="pin-icon">⌖</span><span><small>YOUR LOCATION</small><strong>Mumbai, Maharashtra</strong></span><span class="chevron">⌄</span></div>
+          <div class="topbar-actions"><span class="demo-chip"><i></i> DEMO MODE</span><button class="icon-button notification-button" aria-label="Notifications" data-action="notifications"><span>♧</span><i></i></button><button class="top-avatar" id="top-avatar" aria-label="Profile">A</button></div>
+        </header>
+        <div class="content" id="page-content" tabindex="-1"></div>
+      </section>
     </div>
-  </header>
-
-  <!-- Mobile Nav -->
-  <nav class="mobile-nav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="use-cases.html">Use Cases</a>
-    <a href="demo.html">Agent Service</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="hero-badge">
-        <span>⚡</span> Only 90 Seconds Per Day Required
-      </div>
-
-      <h1 style="font-size: 60px;">Your Invisible Workforce Who Builds a <span class="text-gradient">Presence That Grows
-          Your Book of
-          Business</span></h1>
-
-      <p class="hero-subtitle">
-        Click and play our Automation Marketing Team
-      </p>
-
-      <div class="hero-cta">
-        <a href="demo.html" class="btn btn-primary btn-large animate-glow">
-          Claim My Thought Leadership Machine →
-        </a>
-        <a href="use-cases.html" class="btn btn-secondary btn-large">
-          See Use Cases
-        </a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="hero-stat-value">90 sec</span>
-          <span class="hero-stat-label">Daily time investment</span>
-        </div>
-        <div class="hero-stat">
-          <span class="hero-stat-value">One-Time</span>
-          <span class="hero-stat-label">Purchase</span>
-        </div>
-        <div class="hero-stat">
-          <span class="hero-stat-value">3</span>
-          <span class="hero-stat-label">AI Agents working for you</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats Bar -->
-  <section class="stats-bar">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item reveal">
-          <div class="stat-value">71%</div>
-          <div class="stat-label">of in-house counsel research outside counsel on social media</div>
-          <div class="stat-source">— LinkedIn 2024</div>
-        </div>
-        <div class="stat-item reveal">
-          <div class="stat-value">65%</div>
-          <div class="stat-label">of B2B decision-makers say thought leadership influences purchases</div>
-          <div class="stat-source">— Edelman/LinkedIn</div>
-        </div>
-        <div class="stat-item reveal">
-          <div class="stat-value">11+</div>
-          <div class="stat-label">pieces of content prospects consume before engaging</div>
-          <div class="stat-source">— Harvard Business Review</div>
-        </div>
-        <div class="stat-item reveal">
-          <div class="stat-value">$60K+</div>
-          <div class="stat-label">typical annual agency cost you're replacing</div>
-          <div class="stat-source">— Industry Average</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Industry Leaders Media Section -->
-  <section class="section media-quotes-section">
-    <div class="container mx-auto px-4 pb-[20px]">
-      <div class="section-header reveal">
-        <h2>What Industry Leaders Are Saying <span class="text-gradient">In The Media</span></h2>
-      </div>
-      <div class="media-quotes-container">
-        <div class="media-quotes-stack">
-          <div class="media-quote-card" data-index="0">
-            <img src="images/quotes/quote-peake.jpg" class="max-w-lg w-full transition-transform duration-300"
-              loading="lazy"
-              alt="William Peake - Why wouldn't you use AI to say can you give me some content ideas... that seems pretty sensible to me">
-          </div>
-          <div class="media-quote-card" data-index="1">
-            <img src="images/quotes/quote-su.jpg" class="max-w-lg w-full transition-transform duration-300"
-              loading="lazy"
-              alt="Alex Su - You don't have to be active on LinkedIn to have a powerful personal brand. But if you want to have more control over how you're perceived, I highly recommend that you do">
-          </div>
-          <div class="media-quote-card" data-index="2">
-            <img src="images/quotes/quote-hanna.png" class="max-w-lg w-full transition-transform duration-300"
-              loading="lazy" alt="Robert Hanna - Brand is a great offence and defence strategy">
-          </div>
-          <div class="media-quote-card" data-index="3">
-            <img src="images/quotes/quote-mack.png" class="max-w-lg w-full transition-transform duration-300"
-              loading="lazy"
-              alt="Olga V. Mack - Partnering with AI is a journey worth embarking on. Let's embrace this revolution and propel our careers to new heights">
-          </div>
-          <div class="media-quote-card" data-index="4">
-            <img src="images/quotes/quote-susskind.png" class="max-w-lg w-full transition-transform duration-300"
-              loading="lazy"
-              alt="Richard Susskind - The greatest impact of AI on the law will not be in simply automating or replacing tasks currently undertaken by human lawyers">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Problem Section -->
-  <section class="section problem-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <h2>There's a Quiet War Happening <span class="text-gradient">on LinkedIn</span></h2>
-        <p>While you're buried in depositions and client calls, your competitors are becoming famous. Not because
-          they're better lawyers—because they show up.</p>
-      </div>
-
-      <div class="problem-cards">
-        <div class="card reveal">
-          <div class="problem-card">
-            <h4>"I'll write the posts myself"</h4>
-            <p>14 drafts sitting in your notes app. Constant interruptions. Another month passes, and you're still
-              "planning to do more on LinkedIn."</p>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="problem-card">
-            <h4>"I'll hire a marketing agency"</h4>
-            <p>$2,000-$5,000/month for content that embarrasses you. They call motions "filings." You spend more time
-              editing than you would writing.</p>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="problem-card">
-            <h4>"I'll use ChatGPT"</h4>
-            <p>Generic content indistinguishable from everyone else's. No understanding of bar compliance, citation
-              verification, or your unique voice.</p>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="problem-card">
-            <h4>"I'll have my associate do it"</h4>
-            <p>Their posts read like law review articles. Technically accurate, aesthetically cautious, devoid of the
-              authority that only comes from decades in practice.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Demo Form Section (moved from demo page) -->
-  <section class="section" id="get-demo" style="background: var(--bg-primary); position: relative; overflow: hidden;">
-    <div
-      style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(216, 178, 61, 0.08) 0%, transparent 70%); pointer-events: none;">
-    </div>
-    <div class="container">
-      <div class="demo-grid">
-        <!-- Left Column - Value Prop -->
-        <div class="demo-content reveal">
-          <div class="hero-badge" style="margin-bottom: var(--space-6);">
-            <span>🎯</span> Personalized Demo
-          </div>
-
-          <h2>See Your <span class="text-gradient">Voice Cloned</span> Live</h2>
-
-          <p style="color: var(--text-secondary); font-size: var(--text-lg); margin-top: var(--space-4);">In just 15
-            minutes, we'll show you exactly how the Attorney Thought Leadership Machine would work for your practice
-            area—and generate sample content in your voice.</p>
-
-          <ul class="demo-benefits" style="margin-top: var(--space-6);">
-            <li>Personalized walkthrough of all three AI agents</li>
-            <li>Sample content generated for YOUR practice area</li>
-            <li>Voice cloning demonstration</li>
-            <li>Q&A about bar compliance and ethics checking</li>
-            <li>Custom topic strategy discussion</li>
-          </ul>
-
-          <div class="card" style="margin-top: var(--space-8); padding: var(--space-6);">
-            <div style="display: flex; align-items: center; gap: var(--space-4);">
-              <div class="card-icon" style="margin: 0;">🛡️</div>
-              <div>
-                <div style="font-weight: 600; color: var(--text-primary);">No credit card required</div>
-                <div style="font-size: var(--text-sm); color: var(--text-secondary);">Zero obligation. We'll reach out
-                  within 24 hours.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column - Form -->
-        <div class="demo-form-card reveal">
-          <h3>Schedule Your Demo</h3>
-
-          <form data-validate>
-            <div class="form-group">
-              <label class="form-label" for="fullName">Full Name *</label>
-              <input type="text" id="fullName" name="fullName" class="form-input" placeholder="Sarah Mitchell" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="email">Email Address *</label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="sarah@lawfirm.com" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="firmName">Law Firm / Company *</label>
-              <input type="text" id="firmName" name="firmName" class="form-input" placeholder="Mitchell & Partners LLP"
-                required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="practiceArea">Primary Practice Area *</label>
-              <select id="practiceArea" name="practiceArea" class="form-select" required>
-                <option value="">Select your practice area...</option>
-                <option value="employment">Employment Law</option>
-                <option value="estate">Estate Planning</option>
-                <option value="cybersecurity">Cybersecurity & Privacy</option>
-                <option value="ip">IP & Patent</option>
-                <option value="personalInjury">Personal Injury</option>
-                <option value="corporateMa">Corporate M&A</option>
-                <option value="realEstate">Real Estate</option>
-                <option value="tax">Tax Law</option>
-                <option value="healthcare">Healthcare Law</option>
-                <option value="financial">Financial Services</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="phone">Phone Number (Optional)</label>
-              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 (555) 123-4567">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Firm Size *</label>
-              <div class="form-radio-group">
-                <label class="form-radio">
-                  <input type="radio" name="firmSize" value="solo" required>
-                  Solo
-                </label>
-                <label class="form-radio">
-                  <input type="radio" name="firmSize" value="2-14">
-                  2-14 attorneys
-                </label>
-                <label class="form-radio">
-                  <input type="radio" name="firmSize" value="15-75">
-                  15-75 attorneys
-                </label>
-                <label class="form-radio">
-                  <input type="radio" name="firmSize" value="75+">
-                  75+ attorneys
-                </label>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: var(--space-4);">
-              Send Me The Demo! →
-            </button>
-
-            <p
-              style="font-size: var(--text-sm); color: var(--text-muted); text-align: center; margin-top: var(--space-4);">
-              We'll reach out within 24 hours to schedule your call.
-            </p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="logo">
-            <span class="logo-icon">⚖</span>
-            Voice of Counsel
-          </div>
-          <p>AI-powered thought leadership for busy attorneys. Build your personal brand in 90 seconds a day.</p>
-        </div>
-
-        <div class="footer-links">
-          <h5>Company</h5>
-          <a href="about.html">About</a>
-          <a href="contact.html">Contact</a>
-        </div>
-
-        <div class="footer-links">
-          <h5>Product</h5>
-          <a href="demo.html">Agent Service</a>
-          <a href="use-cases.html">Use Cases</a>
-        </div>
-
-        <div class="footer-links">
-          <h5>Legal</h5>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
-          <a href="terms.html#dmca">DMCA Notice</a>
-        </div>
-      </div>
-
-
-      <div class="footer-bottom">
-        <p>© 2026 voiceofcounsel.com. All rights reserved.</p>
-        <div class="footer-legal">
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="contact.html">Contact</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="js/main.js"></script>
+    <nav class="mobile-tabs" id="mobile-tabs" aria-label="Mobile navigation"></nav>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <div id="dialog-content"></div>
+    </dialog>
+  </main>
+  <script src="js/app.js"></script>
 </body>
-
 </html>
